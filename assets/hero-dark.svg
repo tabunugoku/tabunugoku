@@ -1,139 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 276" width="840" height="276" role="img" aria-label="tabunugoku — Small tools that stay out of the way.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 268" width="840" height="268" role="img" aria-label="tabunugoku — Small tools that stay out of the way.">
   <defs>
     <pattern id="dots-dark" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="11" cy="11" r="1.25" fill="#E6EDF3" fill-opacity="0.11"/>
     </pattern>
+    <clipPath id="badge-clip-dark">
+      <circle cx="696" cy="134" r="102"/>
+    </clipPath>
     <style>
-      .mono { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace; font-variant-ligatures: none; }
-      .aa { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace; font-variant-ligatures: none; white-space: pre; }
+      .mono { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif; }
       .serif { font-family: Georgia, 'Times New Roman', serif; }
 
-      @keyframes aaBounce {
-        0%, 49.9% { transform: translateY(0px); }
-        50%, 100% { transform: translateY(-2.5px); }
+      @keyframes bounce {
+        0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+        50% { transform: translate(0px, -6px) rotate(1.5deg); }
       }
-      @keyframes frameA {
-        0%, 49.9% { opacity: 1; }
-        50%, 100% { opacity: 0; }
+      @keyframes legLeft {
+        0%, 100% { transform: rotate(26deg); }
+        50% { transform: rotate(-18deg); }
       }
-      @keyframes frameB {
-        0%, 49.9% { opacity: 0; }
-        50%, 100% { opacity: 1; }
+      @keyframes legRight {
+        0%, 100% { transform: rotate(-32deg); }
+        50% { transform: rotate(16deg); }
       }
-      @keyframes eyeOpen {
-        0%, 91%, 97%, 100% { opacity: 1; }
-        92%, 96% { opacity: 0; }
+      @keyframes streak {
+        0% { transform: translateX(6px); opacity: 0.95; }
+        60% { transform: translateX(-10px); opacity: 0.4; }
+        100% { transform: translateX(6px); opacity: 0.95; }
       }
-      @keyframes eyeClosed {
-        0%, 91%, 97%, 100% { opacity: 0; }
-        92%, 96% { opacity: 1; }
+      @keyframes blink {
+        0%, 91%, 97%, 100% { transform: scaleY(1); }
+        94% { transform: scaleY(0.12); }
       }
       @keyframes cursorBlink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
       }
+      @keyframes promptPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.55; }
+      }
 
-      .aa-bob { animation: aaBounce 0.54s step-end infinite; }
-      .step-a { animation: frameA 0.54s step-end infinite; }
-      .step-b { animation: frameB 0.54s step-end infinite; }
-      .eyes-open { animation: eyeOpen 4.4s step-end infinite; }
-      .eyes-closed { animation: eyeClosed 4.4s step-end infinite; }
+      .runner-body { animation: bounce 0.52s ease-in-out infinite; transform-origin: 200px 205px; }
+      .leg-l { animation: legLeft 0.52s ease-in-out infinite; transform-origin: 147px 298px; }
+      .leg-r { animation: legRight 0.52s ease-in-out infinite; transform-origin: 251px 298px; }
+      .s1 { animation: streak 0.52s ease-in-out infinite; }
+      .s2 { animation: streak 0.52s ease-in-out -0.17s infinite; }
+      .s3 { animation: streak 0.52s ease-in-out -0.34s infinite; }
+      .eyes { animation: blink 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
       .cursor { animation: cursorBlink 1.05s step-end infinite; }
+      .prompt-arrow { animation: promptPulse 2.4s ease-in-out infinite; }
 
       @media (prefers-reduced-motion: reduce) {
-        .aa-bob, .step-a, .step-b, .eyes-open, .eyes-closed, .cursor { animation: none; }
-        .step-a, .eyes-open { opacity: 1; }
-        .step-b, .eyes-closed { opacity: 0; }
+        .runner-body, .leg-l, .leg-r, .s1, .s2, .s3, .eyes, .cursor, .prompt-arrow { animation: none; }
       }
     </style>
   </defs>
 
-  <!-- Outer card (dot grid) -->
-  <rect x="0.5" y="0.5" width="839" height="275" rx="18" fill="#13161B" stroke="#282E38"/>
-  <rect x="1" y="1" width="838" height="274" rx="17.5" fill="url(#dots-dark)"/>
+  <!-- Card background -->
+  <rect x="0.5" y="0.5" width="839" height="267" rx="18" fill="#13161B" stroke="#282E38"/>
+  <rect x="1" y="1" width="838" height="266" rx="17.5" fill="url(#dots-dark)"/>
 
-  <!-- Inner CLI window -->
-  <rect x="20" y="20" width="800" height="236" rx="13" fill="#0D1117" stroke="#2A313C"/>
-  <path d="M33 20.5 H807 A12.5 12.5 0 0 1 819.5 33 V52 H20.5 V33 A12.5 12.5 0 0 1 33 20.5 Z" fill="#161B22"/>
-  <line x1="20.5" y1="52" x2="819.5" y2="52" stroke="#262C36"/>
-  <circle cx="40" cy="36" r="4.5" fill="#3DDC84"/>
-  <circle cx="55" cy="36" r="4.5" fill="#30363D"/>
-  <circle cx="70" cy="36" r="4.5" fill="#30363D"/>
-  <text x="420" y="40" text-anchor="middle" class="mono" font-size="11.5" fill="#8B949E">tabunugoku — ~/tools</text>
+  <!-- Left: CLI window -->
+  <g>
+    <rect x="24" y="24" width="532" height="220" rx="13" fill="#0D1117" stroke="#2A313C"/>
+    <!-- Title bar -->
+    <path d="M37 24.5 H543 A12.5 12.5 0 0 1 555.5 37 V56 H24.5 V37 A12.5 12.5 0 0 1 37 24.5 Z" fill="#161B22"/>
+    <line x1="24.5" y1="56" x2="555.5" y2="56" stroke="#262C36"/>
+    <circle cx="44" cy="40" r="4.5" fill="#3DDC84"/>
+    <circle cx="59" cy="40" r="4.5" fill="#30363D"/>
+    <circle cx="74" cy="40" r="4.5" fill="#30363D"/>
+    <text x="290" y="44" text-anchor="middle" class="mono" font-size="11.5" fill="#8B949E">tabunugoku — ~/tools</text>
 
-  <!-- Prompt header -->
-  <text x="40" y="75" class="mono" font-size="12"><tspan fill="#3DDC84" font-weight="700">$</tspan><tspan fill="#8B949E"> fastfetch --profile</tspan></text>
+    <!-- Terminal content -->
+    <text x="44" y="81" class="mono" font-size="12">
+      <tspan fill="#3DDC84" font-weight="700">$</tspan>
+      <tspan fill="#8B949E"> whoami</tspan>
+    </text>
 
-  <!-- Left: ASCII Art Terminal-kun stage (night palette) -->
-  <rect x="40" y="88" width="276" height="148" rx="10" fill="#15171A" stroke="#2A313C"/>
-  <g class="aa-bob">
-    <!-- Speed lines Frame A -->
-    <g class="step-a">
-      <text x="58" y="138" class="aa" font-size="13" font-weight="700" fill="#F4F4F0" xml:space="preserve">  ===</text>
-      <text x="58" y="156" class="aa" font-size="13" font-weight="700" fill="#F4F4F0" xml:space="preserve"> ====</text>
-      <text x="58" y="174" class="aa" font-size="13" font-weight="700" fill="#F4F4F0" xml:space="preserve">   ==</text>
-    </g>
-    <!-- Speed lines Frame B -->
-    <g class="step-b">
-      <text x="58" y="138" class="aa" font-size="13" font-weight="700" fill="#8B949E" xml:space="preserve"> === </text>
-      <text x="58" y="156" class="aa" font-size="13" font-weight="700" fill="#8B949E" xml:space="preserve">==== </text>
-      <text x="58" y="174" class="aa" font-size="13" font-weight="700" fill="#8B949E" xml:space="preserve">  == </text>
-    </g>
+    <text x="43" y="121" class="serif" font-size="38" font-weight="700" letter-spacing="-0.6" fill="#F0F6FC">tabunugoku</text>
 
-    <!-- Character tilted slightly forward -->
-    <g transform="rotate(-4 195 162)">
-      <!-- Monitor screen backdrop (fitted inside inner box) -->
-      <rect x="125" y="139" width="113" height="46" rx="3" fill="#0B0E11"/>
+    <text x="44" y="149" class="mono" font-size="12">
+      <tspan fill="#3DDC84" font-weight="700">$</tspan>
+      <tspan fill="#8B949E"> cat motto.txt</tspan>
+    </text>
 
-      <!-- Monitor ASCII body -->
-      <text x="110" y="114" class="aa" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">╭──────────────────╮</text>
-      <text x="110" y="129" class="aa" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">│ <tspan fill="#3DDC84" opacity="0.9">●</tspan> <tspan fill="#3DDC84" opacity="0.6">●</tspan> <tspan fill="#3DDC84" opacity="0.35">●</tspan>            │</text>
-      <text x="110" y="144" class="aa" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">│ ┌──────────────┐ │</text>
-      <text x="110" y="160" class="aa" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">│ │ <tspan fill="#3DDC84">&gt;</tspan>            │ │</text>
-      <text x="110" y="175" class="aa" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">│ │     <tspan fill="#F4F4F0">~~~~</tspan>     │ │</text>
-      <text x="110" y="190" class="aa" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">│ └──────────────┘ │</text>
-      <text x="110" y="205" class="aa" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">╰────┬────────┬────╯</text>
+    <text x="44" y="172" class="sans" font-size="14.5" font-weight="600" fill="#E6EDF3">Small tools that stay out of the way.</text>
+    <text x="44" y="193" class="sans" font-size="12.5" fill="#8B949E">Probably works. Usually does.  <tspan fill="#484F58">/</tspan>  たぶん動く、たいてい動く。</text>
 
-      <!-- Eyes (open / blink) -->
-      <text x="167" y="160" class="aa eyes-open" font-size="13" font-weight="700" fill="#F4F4F0" xml:space="preserve">█   █</text>
-      <text x="167" y="160" class="aa eyes-closed" font-size="13" font-weight="700" fill="#F4F4F0" xml:space="preserve">─   ─</text>
-
-      <!-- Running legs Frame A / B -->
-      <text x="110" y="220" class="aa step-a" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">    ╱          ╲</text>
-      <text x="110" y="220" class="aa step-b" font-size="13" font-weight="700" fill="#3DDC84" xml:space="preserve">     ╲        ╱</text>
-    </g>
+    <!-- Bottom prompt line -->
+    <line x1="44" y1="208" x2="536" y2="208" stroke="#21262D"/>
+    <text x="44" y="229" class="mono" font-size="11.5">
+      <tspan fill="#3DDC84" font-weight="700">$</tspan>
+      <tspan fill="#8B949E"> env  </tspan>
+      <tspan fill="#E6EDF3" font-weight="600">OS</tspan><tspan fill="#8B949E">=Win11  </tspan>
+      <tspan fill="#E6EDF3" font-weight="600">WEB</tspan><tspan fill="#8B949E">=Chrome  </tspan>
+      <tspan fill="#E6EDF3" font-weight="600">MODE</tspan><tspan fill="#8B949E">=local-first</tspan>
+    </text>
+    <rect x="336" y="218" width="7.5" height="14" rx="1.5" fill="#3DDC84" class="cursor"/>
   </g>
 
-  <!-- Right: fastfetch info block -->
-  <g>
-    <text x="342" y="114" class="serif" font-size="30" font-weight="700" letter-spacing="-0.4" fill="#F0F6FC">tabunugoku</text>
-    <text x="792" y="112" text-anchor="end" class="mono" font-size="11.5" fill="#6E7681">github.com/tabunugoku</text>
-    <line x1="342" y1="124" x2="792" y2="124" stroke="#262C36" stroke-dasharray="4 3"/>
+  <!-- Right: Running Terminal-kun badge (night palette) -->
+  <circle cx="696" cy="134" r="102" fill="#15171A" stroke="#3DDC84" stroke-opacity="0.55" stroke-width="2"/>
+  <g clip-path="url(#badge-clip-dark)">
+    <g transform="translate(594 32) scale(0.51)">
+      <!-- Speed lines -->
+      <rect x="44" y="170" width="40" height="18" rx="9" fill="#F4F4F0" class="s1"/>
+      <rect x="34" y="208" width="50" height="18" rx="9" fill="#F4F4F0" class="s2"/>
+      <rect x="52" y="246" width="32" height="18" rx="9" fill="#F4F4F0" class="s3"/>
 
-    <text x="342" y="146" class="mono" font-size="12.5" font-weight="700" fill="#3DDC84">motto</text>
-    <text x="412" y="146" class="sans" font-size="13.5" font-weight="600" fill="#E6EDF3">Small tools that stay out of the way.</text>
+      <!-- Character -->
+      <g transform="translate(30 6) rotate(-10 200 205) scale(.88) translate(27 27)">
+        <g class="runner-body">
+          <rect x="132" y="290" width="30" height="50" rx="12" fill="#3DDC84" class="leg-l"/>
+          <rect x="236" y="290" width="30" height="50" rx="12" fill="#3DDC84" class="leg-r"/>
 
-    <text x="342" y="168" class="mono" font-size="12.5" font-weight="700" fill="#3DDC84">note</text>
-    <text x="412" y="168" class="sans" font-size="12.5" fill="#8B949E">Probably works. Usually does. <tspan fill="#484F58">/</tspan> たぶん動く、たいてい動く。</text>
-
-    <text x="342" y="190" class="mono" font-size="12.5" font-weight="700" fill="#3DDC84">env</text>
-    <text x="412" y="190" class="mono" font-size="12" fill="#C9D1D9">Windows 11 · Chrome · local-first</text>
-
-    <text x="342" y="211" class="mono" font-size="12.5" font-weight="700" fill="#3DDC84">tools</text>
-    <text x="412" y="211" class="mono" font-size="12" fill="#C9D1D9">Snapwell · Imel · PostShelf · MARS</text>
-
-    <!-- Brand color swatches + prompt cursor -->
-    <g transform="translate(342 224)">
-      <rect x="0" y="0" width="22" height="10" rx="2" fill="#3DDC84"/>
-      <rect x="26" y="0" width="22" height="10" rx="2" fill="#1F4FD1"/>
-      <rect x="52" y="0" width="22" height="10" rx="2" fill="#FFD23F"/>
-      <rect x="78" y="0" width="22" height="10" rx="2" fill="#FF5A1F"/>
-      <rect x="104" y="0" width="22" height="10" rx="2" fill="#F4F4F0"/>
-      <rect x="130" y="0" width="22" height="10" rx="2" fill="#30363D"/>
+          <rect x="72" y="100" width="256" height="210" rx="34" fill="#3DDC84"/>
+          <circle cx="108" cy="130" r="9" fill="#15171A"/>
+          <circle cx="136" cy="130" r="9" fill="#15171A"/>
+          <circle cx="164" cy="130" r="9" fill="#15171A"/>
+          <rect x="94" y="154" width="212" height="132" rx="18" fill="#15171A"/>
+          <g transform="translate(94 154)">
+            <path d="M30 32 L52 48 L30 64" fill="none" stroke="#3DDC84" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="prompt-arrow"/>
+            <g class="eyes">
+              <rect x="72" y="28" width="20" height="40" rx="4" fill="#F4F4F0"/>
+              <rect x="148" y="28" width="20" height="40" rx="4" fill="#F4F4F0"/>
+            </g>
+            <path d="M82 100 q7 -7.7 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#F4F4F0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
     </g>
-
-    <text x="742" y="233" class="mono" font-size="12" fill="#3DDC84" font-weight="700">$</text>
-    <rect x="756" y="222" width="7.5" height="13" rx="1.5" fill="#3DDC84" class="cursor"/>
   </g>
 </svg>
